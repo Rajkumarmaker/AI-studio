@@ -77,6 +77,7 @@ Do not paste API keys into GitHub files or chat.
 - [x] Local video preview and trim export (WebM, browser-dependent)
 - [x] fal.ai real AI video generation routes (requires FAL_KEY and provider credits)
 - [ ] Multi-clip timeline, cloud projects and 4K export
+- [ ] Play Store release: verify target API 36+, signed AAB, store listing, Data safety declarations, privacy policy and closed testing
 
 ## Security
 
@@ -94,6 +95,6 @@ The monetization page is a planning aid, not a live checkout. Suggested revenue 
 
 - The website is installable as a Progressive Web App (PWA) on supported Android browsers.
 - On Android Chrome, open the live site and choose **Install app** / **Add to Home screen**. The app requires internet for server-backed features.
-- A GitHub Actions workflow builds a debug Android APK using Capacitor as a thin Android WebView wrapper pointing to the hosted AI-Studio website. The APK is a test build, not a Play Store release. A signed release requires a private Android signing key and Play Console setup; never commit signing secrets.
+- GitHub Actions builds a debug APK and a release Android App Bundle (AAB) using Capacitor. Without signing secrets the AAB is unsigned and cannot be uploaded to Google Play. To sign it in CI, add GitHub Actions repository secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`. Never commit the keystore or passwords. The workflow prints the generated target SDK values; new Play submissions currently require target API 36 or higher, so verify the generated Android project meets that requirement before release. A successful build is not a Play Store approval.
 - The service worker caches only the app shell for faster repeat loads. API calls and user content are not cached.
 - PWA installation and the debug APK do not add AI generation credits or paid API costs.
