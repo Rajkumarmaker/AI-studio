@@ -30,4 +30,4 @@ Open the repository Actions tab and download the `8-ball-pool-pro-debug-apk` art
 - Online rooms are in-memory and can be lost when the server restarts. This is a private-room prototype, not production matchmaking.
 - The table and ball simulation is a 2D canvas game with shaded graphics, not a full 3D physics engine.
 - AdMob is not activated. It requires the publisher's AdMob app ID and Android banner/interstitial ad unit IDs. Never commit those values to public source control; add them as protected build secrets/configuration.
-- The debug APK workflow must pass and its artifact must be checked before calling the Android build complete.
+- Android APK builds include a Google demo banner through the Capacitor AdMob plugin. The demo IDs are for testing only and do not generate revenue. Replace the values in `admob-config.json` with the publisher's own AdMob app ID and banner unit ID, and set `isTesting` to `false` only after the app is correctly registered and ready for release. Configure consent messages in AdMob before requesting real ads.\n- The debug APK workflow must pass and its artifact must be checked before calling the Android build complete.
