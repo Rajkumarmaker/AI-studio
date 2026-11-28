@@ -71,7 +71,7 @@
     if(e.detail?.win){data.wins++;data.mission.wins=(data.mission.wins||0)+1}
     missionReward("games",1,250);missionReward("wins",1,500);save();
   });
-  window.poolProfile={getName:()=>data.name,recordGame:win=>window.dispatchEvent(new CustomEvent("pool-match-result",{detail:{win:Boolean(win)}}))};
+  window.poolProfile={getName:()=>data.name,recordGame:win=>window.dispatchEvent(new CustomEvent("pool-match-result",{detail:{win:Boolean(win)}})),refresh:render};
   window.poolCueColor=()=>cueInfo[data.activeCue]?.color||cueInfo.classic.color;
   render();
   window.dispatchEvent(new CustomEvent("pool-cue-change",{detail:{cue:data.activeCue,color:window.poolCueColor()}}));
