@@ -43,13 +43,15 @@
     const reward = prizes[Math.floor(Math.random() * prizes.length)];
     state.spinDate = today();
     state.spins += 1;
-    try {
-      const key = "eightBallPoolPro.profile.v2";
-      const p = JSON.parse(localStorage.getItem(key) || "{}");
-      p.coins = (Number(p.coins) || 0) + reward;
-      localStorage.setItem(key, JSON.stringify(p));
-      if (window.poolProfile?.refresh) window.poolProfile.refresh();
-    } catch {}
+    if (window.poolProfile?.addCoins) window.poolProfile.addCoins(reward);
+    else {
+      try {
+        const key = "eightBallPoolPro.profile.v2";
+        const p = JSON.parse(localStorage.getItem(key) || "{}");
+        p.coins = (Number(p.coins) || 0) + reward;
+        localStorage.setItem(key, JSON.stringify(p));
+      } catch {}
+    }
     $("spinStatus").textContent = "You won " + reward.toLocaleString("en-IN") + " coins!";
     $("spinResult").textContent = "+" + reward;
     save();
