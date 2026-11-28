@@ -32,7 +32,8 @@ app.get("/api/health", (_req, res) => {
     ok: true,
     app: "4K NEXORA AI",
     assistantConfigured: Boolean(process.env.OPENAI_API_KEY),
-    videoGenerationConfigured: Boolean(process.env.FAL_KEY)
+    videoGenerationConfigured: Boolean(process.env.FAL_KEY),
+    imageGenerationConfigured: Boolean(process.env.FAL_KEY)
   });
 });
 
