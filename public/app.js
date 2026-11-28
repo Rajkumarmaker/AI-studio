@@ -1,8 +1,8 @@
 const $ = (id) => document.getElementById(id);
 // The Android app bundles its interface locally; only API calls go to Render.
 const API_BASE = window.Capacitor?.isNativePlatform?.() ? "https://ai-studio-dileep.onrender.com" : "";
-const views = ["studio", "assistant", "editor", "text", "image", "free", "earn", "projects"];
-const titles = {studio:"Studio overview",assistant:"AI Script Assistant",editor:"Create",text:"Text to Video planner",image:"Image to Video planner",free:"Free Video Tools",earn:"Earn with AI-Studio",projects:"My Projects"};
+const views = ["studio", "assistant", "editor", "imagegen", "text", "image", "free", "earn", "projects"];
+const titles = {studio:"Studio overview",assistant:"AI Script Assistant",editor:"Create",imagegen:"AI Image Generator",text:"Text to Video planner",image:"Image to Video planner",free:"Free Video Tools",earn:"Earn with AI-Studio",projects:"My Projects"};
 let videoUrl = null;
 let imageUrl = null;
 let musicUrl = null;
@@ -22,7 +22,12 @@ async function generateVideoRequest(payload) {
   const response=await fetch(`${API_BASE}/api/generate-video`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
   const data=await response.json(); if(!response.ok) throw new Error(data.error||"Video generation failed."); return data;
 }
-function showView(name) {
+
+async function generateImageRequest(payload) {
+  const response=await fetch(`${API_BASE}/api/generate-image`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  const data=await response.json(); if(!response.ok) throw new Error(data.error||"Image generation failed."); return data;
+}
+\nfunction showView(name) {
   views.forEach(v => $("view-" + v).classList.toggle("active", v === name));
   document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.section === name));
   $("page-title").textContent = titles[name] || "AI-Studio";
@@ -37,7 +42,7 @@ async function checkHealth() {
     const r = await fetch(`${API_BASE}/api/health`);
     const data = await r.json();
     $("connection-label").textContent = data.assistantConfigured ? "AI assistant connected" : "Workspace ready";
-    $("connection-detail").textContent = (data.assistantConfigured ? "OpenAI connected" : "OpenAI key needed") + (data.videoGenerationConfigured ? " · Video API connected" : " · Video API key needed");
+    $("connection-detail").textContent = (data.assistantConfigured ? "OpenAI connected" : "OpenAI key needed") + (data.videoGenerationConfigured ? " · Video API connected" : " · Video API key needed") + (data.imageGenerationConfigured ? " · Image API connected" : "");
     $("provider-notice").innerHTML = data.videoGenerationConfigured ? "<span>✓</span><p><b>Video provider connected:</b> fal.ai is configured. AI video generation is available; each successful generation uses paid provider credits.</p>" : "<span>ⓘ</span><p><b>Generation provider:</b> Add FAL_KEY in Render Environment to enable real AI video rendering. Generation is paid per successful output.</p>";
     $("connection-label").previousElementSibling.style.background = data.assistantConfigured ? "#61d6a1" : "#e3b65d";
   } catch {
@@ -244,7 +249,22 @@ $("export-video").addEventListener("click", async () => {
 });
 
 
-$("text-generate").addEventListener("click", async () => {
+
+$("imagegen-generate").addEventListener("click", async () => {
+  const prompt=$("imagegen-prompt").value.trim();
+  if(!prompt){$("imagegen-status").textContent="Describe the image first.";return;}
+  if(!confirm("Paid AI image generation\\n\\nModel: FLUX.1 schnell\\nOne image will be generated.\\n\\nfal.ai may charge your account. Check current pricing and credits before continuing. Send request?")) return;
+  const button=$("imagegen-generate"); button.disabled=true; button.textContent="Generating image…";
+  $("imagegen-status").textContent="Generating your image. Please wait…"; $("imagegen-output").replaceChildren();
+  try {
+    const data=await generateImageRequest({prompt,imageSize:$("imagegen-size").value});
+    const img=document.createElement("img"); img.src=data.imageUrl; img.alt="AI-generated image"; img.loading="lazy"; img.className="generated-image";
+    const link=document.createElement("a"); link.href=data.imageUrl; link.download="nexora-ai-image.jpg"; link.target="_blank"; link.rel="noopener noreferrer"; link.textContent="Open / download image ↓";
+    $("imagegen-output").append(img,link); $("imagegen-status").textContent="Your AI image is ready.";
+  } catch(e) { $("imagegen-status").textContent=e.message; }
+  finally { button.disabled=false; button.textContent="✦ Generate AI Image · paid"; }
+});
+\n$("text-generate").addEventListener("click", async () => {
   const prompt=$("text-idea").value.trim(); if(!prompt){$("text-result").textContent="Describe your video first.";return;}
   const button=$("text-generate"); button.disabled=true; button.textContent="Generating — please wait…";
   $("text-result").textContent="Sending request to the video model. This may take a few minutes…"; $("text-video-output").replaceChildren();
