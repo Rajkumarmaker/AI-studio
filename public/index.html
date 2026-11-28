@@ -10,8 +10,8 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icons/app-icon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icons/app-icon.svg?v=2">
-  <meta name="description" content="4K AI-Studio helps creators plan videos, generate AI clips, animate images, edit footage and create social-ready content.">
-  <title>4K AI-Studio — Creator Workspace</title>
+  <meta name="description" content="4K NEXORA AI is a premium AI image, video generation and editing studio for creators.">
+  <title>4K NEXORA AI — Premium Creative Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -20,12 +20,13 @@
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="#"><img class="brand-logo" src="/icons/app-icon.svg?v=2" alt="4K AI-Studio logo"><span>4K <span class="brand-light">AI-Studio</span><small>CREATIVE VIDEO WORKSPACE</small></span></a>
+      <a class="brand" href="#"><img class="brand-logo" src="/icons/app-icon.svg?v=2" alt="4K NEXORA AI logo"><span>4K <span class="brand-light">NEXORA AI</span><small>CREATIVE VIDEO WORKSPACE</small></span></a>
       <div class="side-label">WORKSPACE</div>
       <button class="nav-item active" data-section="studio"><span>◈</span> Studio</button>
       <button class="nav-item" data-section="assistant"><span>✧</span> AI Assistant</button>
       <button class="nav-item" data-section="editor"><span>▣</span> Create</button>
       <div class="side-label tools-label">TOOLS</div>
+      <button class="nav-item" data-section="imagegen"><span>✦</span> AI Image Generator</button>
       <button class="nav-item" data-section="text"><span>▤</span> Text to Video</button>
       <button class="nav-item" data-section="image"><span>▧</span> Image to Video</button>
       <button class="nav-item" data-section="free"><span>◉</span> Free Video Tools</button>
@@ -33,13 +34,13 @@
       <button class="nav-item" data-section="projects"><span>▣</span> My Projects</button>
       <div class="sidebar-bottom">
         <div class="status-card"><span class="status-dot"></span><div><b id="connection-label">Checking services…</b><small id="connection-detail">Connecting to workspace</small></div></div>
-        <div class="user-chip"><div class="avatar">4K</div><div><b>4K AI-Studio</b><small>Creator workspace</small></div></div>
+        <div class="user-chip"><div class="avatar">4K</div><div><b>4K NEXORA AI</b><small>Premium creative studio</small></div></div>
       </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
-        <div><span class="eyebrow">4K AI-STUDIO · YOUR CREATIVE WORKSPACE</span><h1 id="page-title">Studio overview</h1></div>
+        <div><span class="eyebrow">4K NEXORA AI · PREMIUM CREATIVE STUDIO</span><h1 id="page-title">Studio overview</h1></div>
         <div class="top-actions"><button class="ghost install-app" id="install-app" hidden>↓ Install App</button><span class="local-badge"><i></i> Local editing ready</span><button class="primary small" id="new-project">＋ New project</button></div>
       </header>
 
@@ -97,6 +98,22 @@
         </div>
       </section>
 
+      <section class="view" id="view-imagegen">
+        <div class="section-heading"><div><span class="eyebrow">NEXORA IMAGE LAB</span><h3>AI Image Generator</h3><p class="muted">Create original images from text with FLUX.1 schnell.</p></div></div>
+        <div class="panel planner image-generator-panel">
+          <label for="imagegen-prompt">Describe the image you want</label>
+          <textarea id="imagegen-prompt" rows="5" maxlength="4000" placeholder="Example: Ultra-realistic African leopard resting on a tree branch at golden hour, natural BBC Earth documentary photography, detailed fur, cinematic light..."></textarea>
+          <div class="two-fields">
+            <div><label for="imagegen-size">Image format</label><select id="imagegen-size"><option value="landscape_16_9">Landscape 16:9</option><option value="portrait_16_9">Portrait 9:16</option><option value="square_hd">Square HD</option><option value="landscape_4_3">Landscape 4:3</option><option value="portrait_4_3">Portrait 3:4</option><option value="square">Square</option></select></div>
+            <div><label>Model</label><input value="FLUX.1 schnell" readonly></div>
+          </div>
+          <button class="primary full" id="imagegen-generate">✦ Generate AI Image · paid</button>
+          <p class="helper">Uses fal.ai FLUX.1 schnell. Usage-based charges may apply. Review your fal.ai account pricing and credits before confirming. Your API key stays on the server.</p>
+          <div id="imagegen-status" class="plan-result" aria-live="polite">Your generated image will appear here.</div>
+          <div id="imagegen-output" class="generated-output"></div>
+        </div>
+      </section>
+
       <section class="view" id="view-text">
         <div class="section-heading"><div><span class="eyebrow">GENERATIVE WORKFLOW</span><h3>Text to Video planner</h3><p class="muted">Turn a text prompt into a real AI clip when generation is enabled, or build a production-ready scene plan for free.</p></div></div>
         <div class="panel planner"><label for="text-idea">Describe your video</label><textarea id="text-idea" rows="4" placeholder="Describe the subject, action, setting, mood and camera style…"></textarea><div class="two-fields"><div><label for="text-duration">Clip length</label><select id="text-duration"><option value="5">5 seconds</option><option value="10">10 seconds</option></select></div><div><label for="text-ratio">Aspect ratio</label><select id="text-ratio"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:3</option><option>3:4</option></select></div></div><button class="primary" id="text-plan">Build scene plan <span>→</span></button><button class="primary full" id="text-generate">Generate real AI video · paid</button><p class="helper">Uses fal.ai MiniMax H3 Max Turbo. Paid generation: the provider may charge for each successful output. Check current fal.ai model pricing and your account balance before generating. You will be asked to confirm before a paid request is sent.</p><div class="plan-result" id="text-result">Your scene plan will appear here.</div><div id="text-video-output" class="generated-output"></div></div>
@@ -150,7 +167,7 @@
         <div class="section-heading"><div><span class="eyebrow">SAVED LOCALLY</span><h3>Your saved work</h3></div><span class="muted" id="project-count">0 projects</span></div>
         <div class="project-list" id="project-list"><div class="panel muted">No saved projects yet. Save your first idea above.</div></div>
       </section>
-      <footer>4K AI-Studio <span>•</span> Creator tools for your next big idea <span class="footer-right"><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · Your files stay in your browser unless you send text to the AI assistant.</span></footer>
+      <footer>4K NEXORA AI <span>•</span> Create beyond reality <span class="footer-right"><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · Your files stay in your browser unless you send text to the AI assistant.</span></footer>
     </main>
   </div>
   <script src="/app.js" defer></script>
