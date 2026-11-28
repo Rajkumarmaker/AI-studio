@@ -16,4 +16,21 @@
   <div id="onlineStatus" class="online-status">Create a room or enter a friend's code. Requires the online server.</div>
   <div class="online-actions"><input id="playerName" maxlength="18" placeholder="Your player name"><button id="leaveRoom" disabled>LEAVE ROOM</button></div>
 </section>
+<section class="progress-hub">
+  <div class="hub-title"><div><b>PLAYER PROGRESSION</b><small>Earn coins, complete missions and build your cue collection</small></div><span class="hub-level" id="hubLevel">LEVEL 01</span></div>
+  <div class="reward-card"><div><span class="reward-kicker">DAILY LOGIN BONUS</span><b id="dailyRewardText">Claim your daily 500 coins</b><small id="dailyRewardStatus">Come back every day for a reward</small></div><button id="claimDaily">CLAIM +500</button></div>
+  <div class="mission-list"><div class="subhead">DAILY MISSIONS <small>Progress saves on this device</small></div>
+    <div class="mission" data-mission="shots"><span>🎯</span><div><b>Take 5 shots</b><small id="missionShots">0 / 5</small><div class="progress-track"><i id="barShots"></i></div></div><strong>+100</strong></div>
+    <div class="mission" data-mission="games"><span>🎱</span><div><b>Play 1 game</b><small id="missionGames">0 / 1</small><div class="progress-track"><i id="barGames"></i></div></div><strong>+250</strong></div>
+    <div class="mission" data-mission="wins"><span>🏆</span><div><b>Win 1 game</b><small id="missionWins">0 / 1</small><div class="progress-track"><i id="barWins"></i></div></div><strong>+500</strong></div>
+  </div>
+  <div class="cue-shop"><div class="subhead">CUE COLLECTION <small id="cueBalance">2,500 coins</small></div>
+    <div class="cue-options">
+      <button class="cue-option selected" data-cue="classic"><span class="cue-preview classic"></span><b>Classic</b><small>Free</small><em>OWNED</em></button>
+      <button class="cue-option" data-cue="ember"><span class="cue-preview ember"></span><b>Ember</b><small>750 coins</small><em>BUY</em></button>
+      <button class="cue-option" data-cue="royal"><span class="cue-preview royal"></span><b>Royal</b><small>1,500 coins</small><em>BUY</em></button>
+    </div>
+    <div class="cue-message" id="cueMessage">Classic cue equipped.</div>
+  </div>
+</section>
 <div class="notice" id="notice">Drag on the table to aim, then tap TAKE SHOT.</div></main><footer>8 BALL POOL PRO <span>•</span> GAME PREVIEW 0.2</footer></div><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}</script><script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script><script src="game.js"></script><script src="online.js"></script><script src="profile.js"></script></body></html>
