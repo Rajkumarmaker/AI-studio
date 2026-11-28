@@ -264,7 +264,7 @@ $("imagegen-generate").addEventListener("click", async () => {
   } catch(e) { $("imagegen-status").textContent=e.message; }
   finally { button.disabled=false; button.textContent="✦ Generate AI Image · paid"; }
 });
-\n$("text-generate").addEventListener("click", async () => {
+$( "text-generate").addEventListener("click", async () => {
   const prompt=$("text-idea").value.trim(); if(!prompt){$("text-result").textContent="Describe your video first.";return;}
   const button=$("text-generate"); button.disabled=true; button.textContent="Generating — please wait…";
   $("text-result").textContent="Sending request to the video model. This may take a few minutes…"; $("text-video-output").replaceChildren();
