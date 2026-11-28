@@ -12,7 +12,7 @@ on:
       - 'manifest.webmanifest'
       - 'profile.js'
       - 'sw.js'
-      - 'icon.svg'
+      - 'icon.svg'\n      - 'README.md'
       - 'package.json'
       - 'capacitor.config.ts'
       - '.github/workflows/android-apk.yml'
