@@ -2,7 +2,7 @@ const $ = (id) => document.getElementById(id);
 // The Android app bundles its interface locally; only API calls go to Render.
 const API_BASE = window.Capacitor?.isNativePlatform?.() ? "https://ai-studio-dileep.onrender.com" : "";
 const views = ["studio", "assistant", "editor", "imagegen", "text", "image", "free", "earn", "projects"];
-const titles = {studio:"Studio overview",assistant:"AI Script Assistant",editor:"Create",imagegen:"AI Image Generator",text:"Text to Video planner",image:"Image to Video planner",free:"Free Video Tools",earn:"Earn with AI-Studio",projects:"My Projects"};
+const titles = {studio:"Studio overview",assistant:"AI Script Assistant",editor:"Create",imagegen:"AI Image Generator",text:"Text to Video planner",image:"Image to Video planner",free:"Free Video Tools",earn:"Earn with NEXORA AI",projects:"My Projects"};
 let videoUrl = null;
 let imageUrl = null;
 let musicUrl = null;
@@ -30,7 +30,7 @@ async function generateImageRequest(payload) {
 \nfunction showView(name) {
   views.forEach(v => $("view-" + v).classList.toggle("active", v === name));
   document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.section === name));
-  $("page-title").textContent = titles[name] || "AI-Studio";
+  $("page-title").textContent = titles[name] || "4K NEXORA AI";
   window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => showView(b.dataset.go)));
@@ -237,7 +237,7 @@ $("export-video").addEventListener("click", async () => {
     await finished; video.pause(); musicAudio.pause(); musicAudio.currentTime=0;
     const blob=new Blob(chunks,{type:"video/webm"});
     const url=URL.createObjectURL(blob);
-    const link=$("download-link"); link.href=url; link.download="ai-studio-export.webm"; link.hidden=false;
+    const link=$("download-link"); link.href=url; link.download="nexora-ai-export.webm"; link.hidden=false;
     $("export-status").textContent="Export complete. Your WebM file is ready to download.";
   } catch(err) {
     console.error(err); $("export-status").textContent="Export failed. Try another video format or a shorter clip.";
@@ -337,8 +337,8 @@ $("save-project").addEventListener("click",()=>{
 });
 $("export-projects").addEventListener("click",()=>{
   const projects=readProjects(); if(!projects.length){$("project-status").textContent="There are no projects to export yet.";return;}
-  const blob=new Blob([JSON.stringify({app:"AI-Studio",exportedAt:new Date().toISOString(),projects},null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="ai-studio-projects.json"; a.click(); URL.revokeObjectURL(url); $("project-status").textContent="Project backup exported. Keep the JSON file somewhere safe.";
+  const blob=new Blob([JSON.stringify({app:"4K NEXORA AI",exportedAt:new Date().toISOString(),projects},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="nexora-ai-projects.json"; a.click(); URL.revokeObjectURL(url); $("project-status").textContent="Project backup exported. Keep the JSON file somewhere safe.";
 });
 renderProjects();
 
