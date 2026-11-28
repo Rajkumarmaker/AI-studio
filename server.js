@@ -30,7 +30,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.get("/api/health", (_req, res) => {
   res.json({
     ok: true,
-    app: "AI-Studio",
+    app: "4K NEXORA AI",
     assistantConfigured: Boolean(process.env.OPENAI_API_KEY),
     videoGenerationConfigured: Boolean(process.env.FAL_KEY)
   });
@@ -139,6 +139,30 @@ app.post("/api/generate-video", async (req, res) => {
   } catch (error) {
     console.error("Video generation error:", error?.message || error);
     res.status(502).json({ error: "Video generation failed. Check FAL_KEY, fal.ai credits and model availability." });
+  }
+});
+
+
+app.post("/api/generate-image", async (req, res) => {
+  if (!process.env.FAL_KEY) return res.status(503).json({ error: "AI image generation is not connected yet. Add FAL_KEY in Render Environment. No image has been generated or charged.", setup: true });
+  const prompt = String(req.body?.prompt || "").trim();
+  const imageSize = String(req.body?.imageSize || "landscape_16_9");
+  const allowedSizes = new Set(["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"]);
+  if (!prompt) return res.status(400).json({ error: "Please enter an image prompt first." });
+  if (prompt.length > 4000) return res.status(400).json({ error: "Prompt is too long. Keep it under 4,000 characters." });
+  if (!allowedSizes.has(imageSize)) return res.status(400).json({ error: "Unsupported image size." });
+  try {
+    fal.config({ credentials: process.env.FAL_KEY });
+    const result = await fal.subscribe("fal-ai/flux/schnell", {
+      input: { prompt, image_size: imageSize, num_images: 1, output_format: "jpeg", enable_safety_checker: true },
+      logs: false
+    });
+    const imageUrl = result?.data?.images?.[0]?.url;
+    if (!imageUrl) throw new Error("The provider returned no image URL.");
+    res.json({ imageUrl, requestId: result.requestId, model: "FLUX.1 schnell" });
+  } catch (error) {
+    console.error("Image generation error:", error?.message || error);
+    res.status(502).json({ error: "Image generation failed. Check FAL_KEY, fal.ai credits and model availability." });
   }
 });
 
