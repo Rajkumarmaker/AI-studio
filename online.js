@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const status = $("onlineStatus");
   const create = $("createRoom"), join = $("joinRoom"), leave = $("leaveRoom");
-  let socket = null, currentRoom = null, myTurn = false;
+  let socket = null, currentRoom = null, myTurn = false;\n  window.poolOnlineCanShoot = () => Boolean(currentRoom && socket?.connected && myTurn);
   const setStatus = text => { status.textContent = text; };
   function connect() {
     if (!window.io) { setStatus("Online connection library could not load. Check your internet connection."); return null; }
@@ -49,13 +49,13 @@
     leave.disabled = false;
   }
   create.addEventListener("click", () => {
-    const name = $("playerName").value.trim() || "Player 1";
-    emitWithAck("create-room", { name });
+    const name = $("playerName").value.trim() || window.poolProfile?.getName?.() || "Player 1";
+    emitWithAck("create-room", { name });\n    document.querySelectorAll(".mode-card").forEach(x => x.classList.toggle("active",x.dataset.mode==="online"));
   });
   join.addEventListener("click", () => {
     const code = $("roomCode").value.trim().toUpperCase();
     if (code.length !== 6) { setStatus("Enter the 6-character room code first."); return; }
-    emitWithAck("join-room", { code, name: $("playerName").value.trim() || "Player 2" });
+    emitWithAck("join-room", { code, name: $("playerName").value.trim() || window.poolProfile?.getName?.() || "Player 2" });\n    document.querySelectorAll(".mode-card").forEach(x => x.classList.toggle("active",x.dataset.mode==="online"));
   });
   leave.addEventListener("click", () => {
     if (socket?.connected) socket.emit("leave-room");
