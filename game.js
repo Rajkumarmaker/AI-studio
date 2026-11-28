@@ -64,7 +64,7 @@
     const potted=pottedBalls.length>0;
     if(mode==="local"&&!scratch&&groups[turn]===null){const first=pottedBalls.find(b=>b.n>0&&b.n!==8);if(first){groups[turn]=first.n<=7?"solids":"stripes";groups[3-turn]=groups[turn]==="solids"?"stripes":"solids"}}
     if(scratch){$("notice").textContent="Foul: cue ball pocketed. Cue ball returned to the table.";balls[0].pocketed=false;balls[0].x=cueStart.x;balls[0].y=cueStart.y;balls[0].vx=balls[0].vy=0;turn=3-turn}
-    if(eight){const group=groups[turn],remaining=group?balls.some(b=>!b.pocketed&&(group==="solids"?b.n>=1&&b.n<=7:b.n>=9&&b.n<=15)):true;gameOver=true;$("notice").textContent=remaining?"8-ball pocketed too early. Game over — foul!":"8-ball pocketed. Player "+turn+" wins!";}
+    if(eight){const group=groups[turn],remaining=group?balls.some(b=>!b.pocketed&&(group==="solids"?b.n>=1&&b.n<=7:b.n>=9&&b.n<=15)):true;gameOver=true;const win=!remaining;$("notice").textContent=remaining?"8-ball pocketed too early. Game over — foul!":"8-ball pocketed. Player "+turn+" wins!";window.dispatchEvent(new CustomEvent("pool-match-result",{detail:{win}}));}
     else if(!scratch&&!potted&&mode==="local")turn=3-turn;
     updateTurn();
     if(!gameOver&&!scratch)$("notice").textContent=potted?"Great shot! You pocketed a ball.":"Shot complete. Line up your next shot.";
@@ -107,7 +107,7 @@
   $("aimBtn").onclick=()=>{const cue=balls[0],target=balls.find(b=>b.n===1&&!b.pocketed)||balls.find(b=>b.n!==0&&!b.pocketed);if(target)aim={x:target.x-cue.x,y:target.y-cue.y};draw();$("notice").textContent="Aim lined up on the nearest object ball."};
   power.oninput=()=>{$("powerValue").textContent=power.value+"%"};
   document.querySelectorAll(".mode-card").forEach(btn=>btn.onclick=()=>{
-    if(btn.dataset.mode==="online"){$("notice").textContent="Use the Online Multiplayer room panel below to invite a friend.";return}
+    if(btn.dataset.mode==="online"){mode="online";document.querySelectorAll(".mode-card").forEach(x=>x.classList.toggle("active",x===btn));updateTurn();$("notice").textContent="Create a private room or join a friend below.";return}
     mode=btn.dataset.mode;turn=1;groups={1:null,2:null};
     document.querySelectorAll(".mode-card").forEach(x=>x.classList.toggle("active",x===btn));
     updateTurn();$("notice").textContent=mode==="local"?"Pass & Play selected. Players take turns on this device.":"Practice mode selected.";
