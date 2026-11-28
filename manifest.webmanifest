@@ -1,9 +1,19 @@
 {
   "name": "8 Ball Pool Pro",
   "short_name": "8 Ball Pro",
+  "description": "Premium pool game with offline practice and private online rooms.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "landscape",
   "background_color": "#07131b",
   "theme_color": "#07131b",
-  "icons": []
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
