@@ -1,8 +1,8 @@
 {
-  "name": "ai-studio",
+  "name": "4k-nexora-ai",
   "version": "1.0.0",
   "private": true,
-  "description": "AI-assisted video planning and browser-based editing studio",
+  "description": "4K NEXORA AI premium image, video generation and editing studio",
   "type": "module",
   "scripts": {
     "start": "node server.js",
