@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#07131b"><meta name="description" content="8 Ball Pool Pro — a premium mobile-friendly pool game prototype.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><title>8 Ball Pool Pro</title></head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="style.css"><title>8 Ball Pool Pro</title></head>
 <body><div class="app-shell">
 <header class="topbar"><div class="brand"><span class="brand-mark">8</span><div><b>8 BALL <em>PRO</em></b><small>ULTIMATE POOL ARENA</small></div></div><div class="wallet"><span>🪙</span><b id="coins">2,500</b><button id="plusCoins" aria-label="Add demo coins">＋</button></div></header>
 <main><section class="hero"><div><span class="eyebrow">WELCOME TO THE TABLE</span><h1>Play like a <span>PRO.</span></h1><p>Line up. Take your shot. Own the table.</p></div><div class="rank"><span>★</span><small>ROOKIE</small><b id="profileLevel">LEVEL 01</b></div></section>
@@ -16,4 +16,4 @@
   <div id="onlineStatus" class="online-status">Create a room or enter a friend's code. Requires the online server.</div>
   <div class="online-actions"><input id="playerName" maxlength="18" placeholder="Your player name"><button id="leaveRoom" disabled>LEAVE ROOM</button></div>
 </section>
-<div class="notice" id="notice">Drag on the table to aim, then tap TAKE SHOT.</div></main><footer>8 BALL POOL PRO <span>•</span> GAME PREVIEW 0.2</footer></div><script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script><script src="game.js"></script><script src="online.js"></script><script src="profile.js"></script></body></html>
+<div class="notice" id="notice">Drag on the table to aim, then tap TAKE SHOT.</div></main><footer>8 BALL POOL PRO <span>•</span> GAME PREVIEW 0.2</footer></div><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}</script><script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script><script src="game.js"></script><script src="online.js"></script><script src="profile.js"></script></body></html>
