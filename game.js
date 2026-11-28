@@ -101,7 +101,9 @@
     if(!remote)window.dispatchEvent(new CustomEvent("pool-shot",{detail:{angle:Math.atan2(dy,dx),power:shotPower}}));
     cue.vx=dx*(shotPower*17);cue.vy=dy*(shotPower*17);simulate();
   }
-  window.addEventListener("pool-online-mode",()=>{mode="online";updateTurn();});\n  window.addEventListener("pool-practice-mode",()=>{mode="practice";updateTurn();});\n  $("shootBtn").onclick=()=>shoot(false);
+  window.addEventListener("pool-online-mode",()=>{mode="online";updateTurn();});
+  window.addEventListener("pool-practice-mode",()=>{mode="practice";updateTurn();});
+  $("shootBtn").onclick=()=>shoot(false);
   window.addEventListener("pool-apply-shot",e=>{const a=Number(e.detail.angle),p=Number(e.detail.power);aim={x:Math.cos(a),y:Math.sin(a)};power.value=Math.round(Math.max(.1,Math.min(1,p))*100);$("powerValue").textContent=power.value+"%";shoot(true)});
   $("resetBtn").onclick=()=>{cancelAnimationFrame(frame);anim=false;rack();$("notice").textContent="Table reset. Drag from the cue ball to aim."};
   $("aimBtn").onclick=()=>{const cue=balls[0],target=balls.find(b=>b.n===1&&!b.pocketed)||balls.find(b=>b.n!==0&&!b.pocketed);if(target)aim={x:target.x-cue.x,y:target.y-cue.y};draw();$("notice").textContent="Aim lined up on the nearest object ball."};
