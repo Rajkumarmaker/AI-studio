@@ -38,7 +38,7 @@
     if(cue&&!cue.pocketed&&!anim&&!gameOver){
       const l=Math.hypot(aim.x,aim.y)||1,dx=aim.x/l,dy=aim.y/l;
       ctx.save();ctx.setLineDash([8,9]);ctx.strokeStyle="#fff9";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cue.x,cue.y);ctx.lineTo(cue.x+dx*230,cue.y+dy*230);ctx.stroke();ctx.restore();
-      ctx.strokeStyle="#d9b36b";ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(cue.x-dx*30,cue.y-dy*30);ctx.lineTo(cue.x-dx*165,cue.y-dy*165);ctx.stroke();
+      ctx.strokeStyle=window.poolCueColor?window.poolCueColor():"#d9b36b";ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(cue.x-dx*30,cue.y-dy*30);ctx.lineTo(cue.x-dx*165,cue.y-dy*165);ctx.stroke();
     }
   }
   function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*1000,y:(e.clientY-r.top)/r.height*570}}
