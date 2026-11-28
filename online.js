@@ -50,11 +50,13 @@
     leave.disabled = false;
   }
   create.addEventListener("click", () => {
+    window.dispatchEvent(new CustomEvent("pool-online-mode"));
     const name = $("playerName").value.trim() || window.poolProfile?.getName?.() || "Player 1";
     emitWithAck("create-room", { name });
     document.querySelectorAll(".mode-card").forEach(x => x.classList.toggle("active",x.dataset.mode==="online"));
   });
   join.addEventListener("click", () => {
+    window.dispatchEvent(new CustomEvent("pool-online-mode"));
     const code = $("roomCode").value.trim().toUpperCase();
     if (code.length !== 6) { setStatus("Enter the 6-character room code first."); return; }
     emitWithAck("join-room", { code, name: $("playerName").value.trim() || window.poolProfile?.getName?.() || "Player 2" });
