@@ -54,7 +54,7 @@ app.post("/api/assistant", async (req, res) => {
   try {
     const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
     const prompt = [
-      "You are the creative assistant inside AI-Studio, a video planning and editing workspace.",
+      "You are the creative assistant inside 4K NEXORA AI, a video planning and editing workspace.",
       "Return useful, production-ready content. Do not claim that a video file has been rendered.",
       `Task: ${task}`,
       `Video idea: ${idea}`,
@@ -172,5 +172,5 @@ app.get("*", (_req, res) => {
 });
 
 app.listen(port, "0.0.0.0", () => {
-  console.log(`AI-Studio listening on port ${port}`);
+  console.log(`4K NEXORA AI listening on port ${port}`);
 });
