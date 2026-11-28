@@ -1,7 +1,7 @@
 {
-  "name": "4K AI-Studio",
-  "short_name": "4K AI-Studio",
-  "description": "4K AI-Studio — creative AI video planning and editing workspace",
+  "name": "4K NEXORA AI",
+  "short_name": "4K NEXORA AI",
+  "description": "4K NEXORA AI — premium AI image, video generation and editing studio",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
