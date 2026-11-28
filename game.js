@@ -95,6 +95,7 @@
   }
   function shoot(remote=false){
     if(anim||gameOver)return;
+    if(mode==="online"&&!remote&&(!window.poolOnlineCanShoot||!window.poolOnlineCanShoot())){$("notice").textContent="Join a room and wait for your turn before shooting.";return;}
     const cue=balls[0];if(!cue||cue.pocketed)return;
     const l=Math.hypot(aim.x,aim.y)||1,dx=aim.x/l,dy=aim.y/l;
     const shotPower=Number(power.value)/100;
