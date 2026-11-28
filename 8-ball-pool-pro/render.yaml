@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: 8-ball-pool-pro
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
