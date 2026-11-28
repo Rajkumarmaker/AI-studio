@@ -9,10 +9,10 @@
   const cueStart = {x:260,y:285};
   function rack() {
     balls = [{x:cueStart.x,y:cueStart.y,vx:0,vy:0,n:0,c:palette[0],pocketed:false}];
-    let n=1;
+    const rackOrder=[1,9,2,10,8,3,11,4,12,5,13,6,14,7,15];let index=0;
     for(let row=0;row<5;row++) for(let col=0;col<=row;col++) {
-      const number = n++;
-      balls.push({x:690+row*29,y:285-row*29+col*58,vx:0,vy:0,n:number,c:palette[number],pocketed:false});
+      const number=rackOrder[index++];
+      balls.push({x:690+row*29,y:285-row*16+col*32,vx:0,vy:0,n:number,c:palette[number],pocketed:false});
     }
     groups={1:null,2:null};gameOver=false;turn=1;aim={x:1,y:0};updateTurn();draw();
   }
