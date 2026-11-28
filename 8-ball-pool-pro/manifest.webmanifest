@@ -1,0 +1,9 @@
+{
+  "name": "8 Ball Pool Pro",
+  "short_name": "8 Ball Pro",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07131b",
+  "theme_color": "#07131b",
+  "icons": []
+}
