@@ -51,3 +51,7 @@
 
 .create-tool-grid{grid-template-columns:repeat(5,1fr)}
 @media(max-width:820px){.create-tool-grid{grid-template-columns:repeat(5,1fr)}}
+
+.image-generator-panel{max-width:900px}
+.generated-image{display:block;width:100%;max-width:100%;max-height:650px;object-fit:contain;background:#070a12;border:1px solid var(--line);border-radius:12px;margin-top:16px}
+.image-generator-panel .generated-output a{display:inline-block;margin-top:12px;color:#91dfc0;font-size:12px}
