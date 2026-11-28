@@ -1,103 +1,33 @@
-# 🎬 AI-Studio
+# 8 Ball Pool Pro
 
-> **Next-generation AI video creation and editing suite** — empowering creators worldwide with text-to-video, image-to-video, intelligent editing workflows, and ChatGPT-powered assistance.
+A mobile-first pool game beta built for web and Android packaging.
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/status-active-brightgreen.svg)]()
-[![AI Powered](https://img.shields.io/badge/AI-Video%20%26%20ChatGPT-purple.svg)]()
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-orange.svg)]()
+## Current features
+- Practice mode and local pass-and-play.
+- Aim control, adjustable shot power, ball collision and pocket simulation.
+- Private room creation and join-by-code using Socket.IO.
+- Guest player name and local device stats.
+- Installable PWA manifest, app icon, and offline caching for local practice assets.
+- Render-hosted Node/Socket.IO service.
 
----
-
-## 🌟 Overview
-
-**AI-Studio** is an all-in-one creative platform built for content creators, filmmakers, and digital storytellers. Turn ideas into high-impact videos using natural language prompts, animate static visuals, streamline post-production with intelligent AI editing tools, and generate scripts, ideas, and prompts using built-in **ChatGPT (OpenAI)** access.
-
----
-
-## ✨ Key Features
-
-* **🤖 ChatGPT AI Assistant Access:** Generate video scripts, scene prompts, captions, titles, and creative ideas directly inside the workflow via OpenAI / ChatGPT API.
-* **📝 Text-to-Video Generation:** Transform scripts, ideas, and detailed prompts into dynamic video scenes.
-* **🖼️ Image-to-Video Animation:** Bring static photos, illustrations, and artwork to life with smooth motion and camera controls.
-* **✂️ Smart AI Video Editing:** Accelerate cuts, transitions, scene pacing, and visual enhancements automatically.
-* **🎨 Style & Motion Control:** Customize visual themes, aspect ratios (`16:9`, `9:16`, `1:1`), frame rates, and motion intensity.
-* **⚡ Creator-First Workflow:** Designed for fast previews, effortless iteration, and high-quality exports.
-
----
-
-## 🗺️ Roadmap
-
-- [x] Core project architecture & UI foundation
-- [ ] ChatGPT (OpenAI API) script & prompt assistant integration
-- [ ] Text-to-video generation pipeline
-- [ ] Image-to-video animation & camera motion controls
-- [ ] AI-assisted timeline & smart video editor
-- [ ] Custom presets, batch rendering, and 4K export
-
----
-
-## 🔐 ChatGPT / OpenAI Configuration
-
-Add your OpenAI API key in your environment variables (`.env`) to enable ChatGPT features:
-
-```env
-OPENAI_API_KEY=your_openai_api_key_here
-# 1. Clone the repository
-git clone [https://github.com/your-username/AI-studio.git](https://github.com/your-username/AI-studio.git)
-
-# 2. Enter the project folder
-cd AI-studio
-
-# 3. Configure environment variables
-cp .env.example .env
-
-# 4. Install dependencies & run
+## Run locally
+```bash
 npm install
-npm run dev
----
+npm start
+``
+Open `http://localhost:3000`.
 
-### 2. ChatGPT API कोड (JavaScript / Node.js)
+## Deploy
+The static web client is published on Render from the `8-ball-pool-pro` branch. The realtime API is a separate Render Node web service. The online client currently connects to:
+`https://eight-ball-pool-pro-api.onrender.com`.
 
-पहले इंस्टॉल करें: `npm install openai dotenv`
+## Android APK
+GitHub Actions workflow: `.github/workflows/android-apk.yml`.
+Open the repository Actions tab and download the `8-ball-pool-pro-debug-apk` artifact after a successful run. The APK produced by this workflow is a debug build for testing, not a Play Store release build.
 
-```javascript
-import "dotenv/config";
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-
-export async function generateVideoScriptAndPrompt(idea) {
-  const response = await client.responses.create({
-    model: "gpt-4o-mini",
-    input: `Create a short video script and a visual scene prompt for this idea: ${idea}`,
-  });
-
-  return response.output_text;
-}
-
-// Test run
-generateVideoScriptAndPrompt("A space explorer discovering a glowing forest on Mars")
-  .then(console.log)
-  .catch(console.error);import os
-from dotenv import load_dotenv
-from openai import OpenAI
-
-load_dotenv()
-
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-
-def generate_video_script_and_prompt(idea: str) -> str:
-    response = client.responses.create(
-        model="gpt-4o-mini",
-        input=f"Create a short video script and a visual scene prompt for this idea: {idea}",
-    )
-    return response.output_text
-
-if __name__ == "__main__":
-    result = generate_video_script_and_prompt("A space explorer discovering a glowing forest on Mars")
-    print(result)
-
-
+## Important beta limitations
+- Guest profiles and their statistics are stored only in the browser/device; there is no cloud account, password reset, or cross-device profile sync yet.
+- Online rooms are in-memory and can be lost when the server restarts. This is a private-room prototype, not production matchmaking.
+- The table and ball simulation is a 2D canvas game with shaded graphics, not a full 3D physics engine.
+- AdMob is not activated. It requires the publisher's AdMob app ID and Android banner/interstitial ad unit IDs. Never commit those values to public source control; add them as protected build secrets/configuration.
+- The debug APK workflow must pass and its artifact must be checked before calling the Android build complete.
