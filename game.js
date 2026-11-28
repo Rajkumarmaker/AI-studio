@@ -60,7 +60,9 @@
     return false;
   }
   function updateTurn(){ $("turnLabel").textContent=mode==="local"?(turn===1?"PLAYER 1 TURN":"PLAYER 2 TURN"):"YOUR TURN" }
-  function settleMessage(potted,scratch,eight) {
+  function settleMessage(pottedBalls,scratch,eight) {
+    const potted=pottedBalls.length>0;
+    if(mode==="local"&&!scratch&&groups[turn]===null){const first=pottedBalls.find(b=>b.n>0&&b.n!==8);if(first){groups[turn]=first.n<=7?"solids":"stripes";groups[3-turn]=groups[turn]==="solids"?"stripes":"solids"}}
     if(scratch){$("notice").textContent="Foul: cue ball pocketed. Cue ball returned to the table.";balls[0].pocketed=false;balls[0].x=cueStart.x;balls[0].y=cueStart.y;balls[0].vx=balls[0].vy=0;turn=3-turn}
     if(eight){const group=groups[turn],remaining=group?balls.some(b=>!b.pocketed&&(group==="solids"?b.n>=1&&b.n<=7:b.n>=9&&b.n<=15)):true;gameOver=true;$("notice").textContent=remaining?"8-ball pocketed too early. Game over — foul!":"8-ball pocketed. Player "+turn+" wins!";}
     else if(!scratch&&!potted&&mode==="local")turn=3-turn;
@@ -69,7 +71,7 @@
   }
   function simulate() {
     if(anim||gameOver)return;
-    anim=true;let potted=false,scratch=false,eight=false,steps=0;
+    anim=true;const pottedBalls=[];let scratch=false,eight=false,steps=0;
     const tick=()=>{
       let moving=false;
       for(const b of balls){
@@ -78,13 +80,13 @@
         if(Math.abs(b.vx)+Math.abs(b.vy)>.08)moving=true;else b.vx=b.vy=0;
         if(b.x<R+27||b.x>973-R){b.vx*=-.88;b.x=Math.max(R+27,Math.min(973-R,b.x))}
         if(b.y<R+27||b.y>543-R){b.vy*=-.88;b.y=Math.max(R+27,Math.min(543-R,b.y))}
-        if(pocket(b)){potted=true;if(b.n===0)scratch=true;if(b.n===8)eight=true}
+        if(pocket(b)){pottedBalls.push(b);if(b.n===0)scratch=true;if(b.n===8)eight=true}
       }
       for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++)collide(balls[i],balls[j]);
       draw();
       if((!moving&&balls.every(b=>b.pocketed||Math.abs(b.vx)+Math.abs(b.vy)<.08))||++steps>900){
         balls.forEach(b=>{if(!b.pocketed)b.vx=b.vy=0});anim=false;
-        settleMessage(potted,scratch,eight);
+        settleMessage(pottedBalls,scratch,eight);
         return;
       }
       frame=requestAnimationFrame(tick);
