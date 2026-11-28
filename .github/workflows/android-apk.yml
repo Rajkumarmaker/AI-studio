@@ -11,11 +11,14 @@ on:
       - game.js
       - online.js
       - profile.js
+      - ads.js
+      - admob-config.json
       - manifest.webmanifest
       - sw.js
       - icon.svg
       - package.json
       - capacitor.config.ts
+      - scripts/configure-admob.mjs
       - README.md
       - .github/workflows/android-apk.yml
 
@@ -45,12 +48,17 @@ jobs:
           node --check online.js
           node --check profile.js
           node --check server.js
+          node --check scripts/configure-admob.mjs
       - name: Prepare web assets
         run: |
           mkdir -p www
           cp index.html style.css game.js online.js profile.js manifest.webmanifest sw.js icon.svg www/
+          npx esbuild ads.js --bundle --format=iife --outfile=www/ads.bundle.js
+          sed -i 's#</body>#<script src="ads.bundle.js"></script></body>#' www/index.html
       - name: Add Android platform
         run: npx cap add android
+      - name: Configure AdMob test application
+        run: node scripts/configure-admob.mjs
       - name: Sync Android project
         run: npx cap sync android
       - name: Build debug APK
