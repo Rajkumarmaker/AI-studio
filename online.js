@@ -61,7 +61,7 @@
     if (socket?.connected) socket.emit("leave-room");
     currentRoom = null; myTurn = false; leave.disabled = true;
     $("turnLabel").textContent = "YOUR TURN";
-    setStatus("You left the room.");
+    setStatus("You left the room.");\n    window.dispatchEvent(new CustomEvent("pool-practice-mode"));
   });
   window.addEventListener("pool-shot", event => {
     if (!currentRoom || !socket?.connected) return;
